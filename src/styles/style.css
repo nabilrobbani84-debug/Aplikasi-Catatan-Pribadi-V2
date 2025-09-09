@@ -1,0 +1,411 @@
+/* src/styles/style.css */
+
+/* Variabel Warna & Tema */
+:root {
+  --color-primary: #3498db;
+  --color-secondary: #2c3e50;
+  --color-accent: #e74c3c;
+  --color-text-light: #333;
+  --color-background-light: #f4f4f4;
+  --color-card-light: #fff;
+  --color-border-light: #ccc;
+}
+
+[data-theme='dark'] {
+  --color-text: #e0e0e0;
+  --color-background: #121212;
+  --color-card: #1e1e1e;
+  --color-border: #444;
+  --color-button-primary: #555;
+  --color-button-text: #fff;
+}
+
+[data-theme='light'] {
+  --color-text: var(--color-text-light);
+  --color-background: var(--color-background-light);
+  --color-card: var(--color-card-light);
+  --color-border: var(--color-border-light);
+  --color-button-primary: var(--color-primary);
+  --color-button-text: #fff;
+}
+
+/* Gaya Dasar Global */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header */
+/* src/styles/style.css */
+
+/* ... kode CSS lainnya ... */
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 2px solid var(--color-border);
+  margin-bottom: 20px;
+}
+
+.app-header h1 a {
+  text-decoration: none;
+  color: var(--color-primary);
+  font-weight: 500;
+  font-size: 1.8rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Gaya baru untuk link di header */
+.header-actions .header-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--color-primary);
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.header-actions .header-link:hover {
+  background-color: var(--color-border);
+}
+
+/* Gaya untuk tombol ikon lain */
+.header-actions button {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.header-actions button:hover {
+  background-color: var(--color-border);
+}
+
+.header-actions .user-name {
+  font-weight: bold;
+  color: var(--color-primary);
+}
+
+.header-actions .user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-actions .user-info span {
+  font-weight: 500;
+}
+
+/* Tampilan Halaman */
+main {
+  padding-bottom: 70px;
+}
+
+.homepage h2, .archive-page h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+/* Bilah Pencarian */
+.search-bar input {
+  width: 100%;
+  padding: 12px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 25px;
+  background-color: var(--color-card);
+  color: var(--color-text);
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  margin-bottom: 20px;
+}
+.search-bar input::placeholder {
+  color: #888;
+}
+.search-bar input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* Daftar Catatan (Grid) */
+.notes-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.note-item {
+  background-color: var(--color-card);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+.note-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.note-item-header {
+  margin-bottom: 10px;
+}
+.note-item-header a {
+  text-decoration: none;
+  color: var(--color-primary);
+  font-size: 1.3rem;
+  font-weight: 600;
+  display: block;
+}
+.note-item-date {
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.note-item-body {
+  flex-grow: 1;
+}
+.note-item-body p {
+  margin-top: 10px;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.note-item-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.note-item-actions button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+
+.delete-button {
+  background-color: #e74c3c;
+  color: white;
+}
+.delete-button:hover {
+  background-color: #c0392b;
+}
+
+.archive-button, .unarchive-button {
+  background-color: var(--color-primary);
+  color: white;
+}
+.archive-button:hover, .unarchive-button:hover {
+  background-color: #2980b9;
+}
+
+/* Tombol Tambah Mengapung */
+.add-note-fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.5rem;
+  text-decoration: none;
+  border: none;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.add-note-fab:hover {
+  transform: scale(1.1);
+}
+
+/* Halaman Login & Registrasi */
+.login-page, .register-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.login-container {
+  background-color: var(--color-card);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+}
+.login-container h2 {
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+}
+
+.login-input, .register-input {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.login-input input, .register-input input {
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+.login-input input:focus, .register-input input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.login-input button, .register-input button {
+  padding: 14px;
+  background-color: var(--color-secondary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background-color 0.2s ease;
+}
+.login-input button:hover, .register-input button:hover {
+  background-color: #34495e;
+}
+
+.login-container p {
+  margin-top: 25px;
+  font-size: 0.95rem;
+}
+.login-container a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: bold;
+}
+.login-container a:hover {
+  text-decoration: underline;
+}
+
+/* Responsif */
+@media screen and (max-width: 768px) {
+  .app-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  .header-actions {
+    justify-content: center;
+  }
+  .app-container {
+    padding: 10px;
+  }
+}
+
+/* Halaman Tambah Catatan */
+.add-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.add-page .title {
+  margin-bottom: 20px;
+  font-size: 2rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.note-input {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  max-width: 600px;
+  background-color: var(--color-card);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.note-input__title,
+.note-input__body {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.note-input__body {
+  min-height: 200px;
+  resize: vertical;
+}
+
+.note-input button {
+  padding: 12px;
+  background-color: var(--color-primary);
+  color: var(--color-button-text);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.note-input button:hover {
+  opacity: 0.9;
+}
+
+/* Responsif */
+@media screen and (max-width: 600px) {
+  .note-input {
+    padding: 20px;
+  }
+}
